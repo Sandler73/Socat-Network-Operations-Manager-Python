@@ -1,0 +1,65 @@
+# ==============================================================================
+# FILE        : sessions.toml.example
+# ==============================================================================
+# Synopsis    : Example session file for `socat-manager apply -f`.
+# Description : Describes a set of sessions to bring up together and take down
+#               together:
+#
+#                 socat-manager apply -f sessions.toml --dry-run   # check it
+#                 socat-manager apply -f sessions.toml             # bring it up
+#                 socat-manager stop  -f sessions.toml             # take it down
+#
+#               Each [[session]] table is one session. `mode` and `name` are
+#               required. Every other key is that mode's command-line option
+#               without the leading dashes; `dual-stack` and `dual_stack` are
+#               the same key. Switches take true or false. Run
+#               `socat-manager <mode> --help` for a mode's options.
+#
+# Notes       : - Modes: listen, forward, tunnel, redirect.
+#               - Names must be unique in the file. apply leaves an entry
+#                 alone if a session of that name is already running, so the
+#                 command can be repeated safely.
+#               - The whole file is checked before anything is launched.
+#               - Copy this file, remove what you do not need, and adjust the
+#                 addresses. Nothing reads this example itself.
+# Version     : 1.2.4
+# ==============================================================================
+
+# A listener that records what it receives, on loopback only, TCP and UDP.
+[[session]]
+mode = "listen"
+name = "intake"
+port = 8080
+bind = "127.0.0.1"
+dual-stack = true          # also starts "intake-udp4"
+
+# A watched forwarder with a traffic capture.
+[[session]]
+mode = "forward"
+name = "web"
+lport = 8081
+rhost = "10.0.0.5"
+rport = 80
+bind = "127.0.0.1"
+allow = "10.0.0.0/8"
+capture = true
+watchdog = true
+max-restarts = 5
+
+# A TLS tunnel that requires client certificates.
+[[session]]
+mode = "tunnel"
+name = "admin"
+port = 4443
+rhost = "10.0.0.5"
+rport = 22
+cafile = "/etc/socat-manager/clients-ca.pem"
+
+# A transparent redirect over IPv6.
+[[session]]
+mode = "redirect"
+name = "dns6"
+lport = 5353
+rhost = "2001:db8::53"
+rport = 53
+proto = "udp6"
