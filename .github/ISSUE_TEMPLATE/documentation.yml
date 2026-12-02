@@ -7,7 +7,7 @@
 #               docs/, and the wiki pages: the document and location, the type
 #               of problem, a description, and an optional suggested correction.
 # Notes       : Rendered by GitHub's issue-forms engine.
-# Version     : 1.0.2
+# Version     : 1.2.4
 # ==============================================================================
 name: Documentation Issue
 description: Report an error, gap, or ambiguity in the documentation.
@@ -17,7 +17,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this for inaccurate, missing, or confusing documentation — including
+        Use this for inaccurate, missing, or confusing documentation -- including
         the README, the guides under `docs/`, and the wiki pages.
 
   - type: checkboxes
@@ -33,7 +33,7 @@ body:
     attributes:
       label: Document and location
       description: File and section or heading (and page for the wiki).
-      placeholder: docs/USAGE_GUIDE.md — "3.7 stop"
+      placeholder: docs/USAGE_GUIDE.md -- "3.7 stop"
     validations:
       required: true
 
