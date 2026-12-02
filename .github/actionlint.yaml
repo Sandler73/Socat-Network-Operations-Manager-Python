@@ -1,0 +1,23 @@
+# ==============================================================================
+# FILE        : .github/actionlint.yaml
+# ==============================================================================
+# Synopsis    : Configuration for actionlint (make lint-workflows).
+# Description : actionlint checks each `runs-on` label against the list of
+#               GitHub-hosted runner labels built into the release of the
+#               linter in use. A runner label that GitHub introduced after that
+#               release is reported as unknown although it is valid.
+#
+#               ubuntu-26.04 became generally available on GitHub-hosted
+#               runners on 2026-09-17 and is not yet in the linter's list.
+#               Declaring it here is the linter's documented way to accept a
+#               label it does not know. Despite the key's name, this does not
+#               make the job run on a self-hosted runner.
+# Notes       : - Remove an entry once the pinned actionlint knows the label;
+#                 the linter then checks it again.
+#               - The pinned version is in requirements-dev.txt.
+# Version     : 1.2.4
+# ==============================================================================
+
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04

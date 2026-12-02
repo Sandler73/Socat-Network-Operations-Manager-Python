@@ -1,0 +1,52 @@
+# ==============================================================================
+# FILE        : .github/dependabot.yml
+# ==============================================================================
+# Synopsis    : Scheduled update proposals for the pinned actions and tools
+# Description : The workflows pin every action to a commit and the gates pin
+#               every tool to a version, so that a result changes only when
+#               the tree does. Pins that are never moved go stale. Dependabot
+#               opens a pull request when a newer release exists; the pull
+#               request runs the full gate, and is merged when it passes.
+#
+#                 github-actions  the commit each workflow step is pinned to
+#                 pip             requirements-dev.txt and the build backend
+#                                 in pyproject.toml
+# Notes       : - Weekly, on Monday. Minor and patch updates of the tools are
+#                 grouped into one pull request; a major version of a tool or
+#                 any action update arrives on its own so it can be read.
+#               - The tool has no run-time dependency, so there is nothing
+#                 here that changes what is shipped to a user.
+# Version     : 1.2.4
+# ==============================================================================
+
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
+    labels:
+      - dependencies
+      - ci
+
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: tooling
+    labels:
+      - dependencies
+      - tooling
+    groups:
+      gate-tools:
+        update-types:
+          - minor
+          - patch

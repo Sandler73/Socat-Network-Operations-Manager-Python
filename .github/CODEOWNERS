@@ -1,0 +1,25 @@
+# ==============================================================================
+# FILE        : .github/CODEOWNERS
+# ==============================================================================
+# Synopsis    : Who is asked to review a change
+# Description : Every path is owned by the maintainer. The paths that decide
+#               what is published and with what permissions are listed
+#               separately so the rule for them stays visible if ownership of
+#               the rest is ever shared.
+# Notes       : - A branch protection rule that requires review from code
+#                 owners makes these entries binding; without it they only
+#                 request a review.
+# Version     : 1.2.4
+# ==============================================================================
+
+*                       @Sandler73
+
+# Workflows, release tooling, and the pinned tool set
+/.github/               @Sandler73
+/requirements-dev.txt   @Sandler73
+/pyproject.toml         @Sandler73
+
+# The security policy and the code at the trust boundary
+/docs/SECURITY.md                   @Sandler73
+/src/socat_manager/validation.py    @Sandler73
+/src/socat_manager/commands.py      @Sandler73

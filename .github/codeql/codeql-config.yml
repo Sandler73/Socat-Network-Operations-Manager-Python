@@ -1,0 +1,29 @@
+# ==============================================================================
+# FILE        : .github/codeql/codeql-config.yml
+# ==============================================================================
+# Synopsis    : CodeQL analysis configuration
+# Description : Scopes CodeQL's security-and-quality analysis to the production
+#               source under src/. Test code, maintenance tooling, and the
+#               packaging launcher are excluded because they legitimately use
+#               patterns the quality queries flag -- broad exception capture to
+#               assert on worker-thread failures, deliberate best-effort
+#               teardown, fixed subprocess arguments, and planted fixture data.
+#               Leaving them in scope buries genuine findings in src/ under
+#               noise from code that is intentionally written that way.
+# Notes       : - Referenced by .github/workflows/codeql.yml via config-file.
+#               - Removing a paths-ignore entry re-enables analysis for that
+#                 path; the exclusion is a single line to revert.
+#               - Excluding a path from CodeQL does not exclude it from the
+#                 other gates: ruff lint, the ruff flake8-bandit security scan,
+#                 and the charset check all still cover tests/ and .github/scripts/.
+# Version     : 1.2.4
+# ==============================================================================
+
+name: "socat-manager CodeQL config"
+
+paths:
+  - src
+
+paths-ignore:
+  - tests
+  - .github/scripts
