@@ -1,7 +1,7 @@
 # ==============================================================================
 # FILE        : database-services.conf.example
 # ==============================================================================
-# Synopsis    : Example batch listener configuration — common database ports
+# Synopsis    : Example batch listener configuration -- common database ports
 # Description : One port per line. Lines starting with # are comments; blank
 #               lines are ignored; invalid lines are skipped with a warning.
 #               Inline comments are NOT supported: a port must be alone on its
@@ -9,7 +9,7 @@
 #               socat-manager batch --file database-services.conf.example
 # Notes       : Listening on database ports is typically used to capture or
 #               observe client connection attempts, not to serve a database.
-# Version     : 1.0.2
+# Version     : 1.2.4
 # ==============================================================================
 
 # MySQL / MariaDB
