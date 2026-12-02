@@ -1,14 +1,14 @@
 # ==============================================================================
 # FILE        : web-services.conf.example
 # ==============================================================================
-# Synopsis    : Example batch listener configuration — common web service ports
+# Synopsis    : Example batch listener configuration -- common web service ports
 # Description : One port per line. Lines starting with # are comments; blank
 #               lines are ignored; invalid lines are skipped with a warning.
 #               Inline comments are NOT supported: a port must be alone on its
 #               line. Use with:
 #               socat-manager batch --file web-services.conf.example
 # Notes       : Ports below 1024 require root/sudo to bind.
-# Version     : 1.0.2
+# Version     : 1.2.4
 # ==============================================================================
 
 # Standard web (require root)
