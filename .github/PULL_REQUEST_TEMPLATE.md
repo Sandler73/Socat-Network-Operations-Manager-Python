@@ -2,7 +2,7 @@
 Thank you for contributing. Complete each section and tick every box that
 applies. A PR that documents its testing and its impact is reviewed far faster
 than one that does not. Keep the change as small as it can be while still being
-complete — no unrelated churn.
+complete -- no unrelated churn.
 -->
 
 ## Summary
@@ -33,13 +33,18 @@ Describe how you proved this works. For a bug fix, a regression test that FAILS
 without the change and PASSES with it is expected. Paste the relevant test run.
 -->
 
-- [ ] `python3 -m pytest tests/` passes locally.
+- [ ] `make check` passes locally (lint, security rules, types, shell, workflows,
+      character set, documents, tests).
+- [ ] For a change to how sessions start, stop, or are supervised: `make e2e`
+      passes (the scenarios run against a real socat).
+- [ ] For a change to packaging or to where state is kept: `make package-check` passes.
 - [ ] New or changed behavior is covered by tests.
 - [ ] For a bug fix: a regression test was added that fails without this change.
-- [ ] `ruff check src/` is clean (no new findings).
+- [ ] A test that starts a real process carries `@pytest.mark.process` and ends
+      exactly the processes it started.
 
 ```
-# paste the relevant pytest / ruff output here
+# paste the relevant output of make check (and make e2e, if run) here
 ```
 
 ## Documentation
@@ -47,8 +52,10 @@ without the change and PASSES with it is expected. Paste the relevant test run.
 - [ ] User-facing docs updated to describe the new behavior as present-tense fact
       (no "new in vX" phrasing outside the changelog).
 - [ ] `docs/DEVELOPER_GUIDE.md` updated for new or changed functions, with line
-      annotations regenerated (`python3 tasks/resync_devguide_lines.py`).
+      annotations regenerated (`python3 .github/scripts/resync_devguide_lines.py`).
 - [ ] Wiki pages under `docs/wiki/` updated where they mirror the change.
+- [ ] `make docs-check` passes: every command shown parses, every link resolves,
+      and the stated counts match (`make docs-counts` sets them).
 - [ ] A changelog entry was added to both `docs/CHANGELOG.md` and
       `docs/wiki/Changelog.md`; existing historical entries were not edited.
 
@@ -67,7 +74,7 @@ without the change and PASSES with it is expected. Paste the relevant test run.
 - [ ] New scripts and modules carry the standard header (Synopsis, Description,
       Notes, Version) and are annotated.
 - [ ] Author notation, where present, uses `Sandler73` or
-      `Socat Network Operations Manager Contributors` — not a personal name.
+      `Socat Network Operations Manager Contributors` -- not a personal name.
 
 ## Additional notes
 
