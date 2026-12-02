@@ -8,7 +8,7 @@
 #               the version, the environment, and relevant (redacted) logs.
 # Notes       : Rendered by GitHub's issue-forms engine. Security issues are
 #               routed away by config.yml; they must not be filed here.
-# Version     : 1.0.2
+# Version     : 1.2.4
 # ==============================================================================
 name: Bug Report
 description: Report a reproducible defect in the Socat Network Operations Manager.
@@ -21,7 +21,7 @@ body:
         Thanks for taking the time to file a bug report. A minimal, reproducible
         example is the single most useful thing you can provide.
 
-        Do not report security vulnerabilities here — use a private security
+        Do not report security vulnerabilities here -- use a private security
         advisory instead (see the security link on the issue chooser).
 
   - type: checkboxes
@@ -86,8 +86,15 @@ body:
         - redirect
         - status
         - stop
+        - restore
+        - apply (session files)
         - audit
+        - logs prune
+        - doctor
+        - completion
         - watchdog
+        - packet or traffic capture (--pcap / --capture)
+        - JSON output (--json)
         - source filtering (--allow / --tcpwrap)
         - interactive menu
         - session management
@@ -102,7 +109,7 @@ body:
     attributes:
       label: Version
       description: Output of `socat-manager --version`.
-      placeholder: socat-manager v1.0.2
+      placeholder: socat-manager v1.2.4
     validations:
       required: true
 
@@ -110,11 +117,21 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: OS and version, Python version (`python3 --version`), and `socat -V` first line.
+      description: >-
+        Paste the output of `socat-manager doctor`. It reports the Python and
+        socat versions, the features socat was built with, the optional tools,
+        the state directory and its permissions, and whether a supervisor is
+        running, and it changes nothing. Add the OS and its version. If
+        `doctor` itself fails, give the OS, `python3 --version`, and the first
+        line of `socat -V` instead.
       placeholder: |
         OS: Ubuntu 24.04
-        Python: 3.12.3
-        socat: socat version 1.8.0.0
+
+        $ socat-manager doctor
+        [ok] socat-manager                  version ...
+        [ok] python                         3.12.3 (/usr/bin/python3)
+        [ok] socat                          /usr/bin/socat (version 1.8.0.0)
+        ...
       render: text
     validations:
       required: true
@@ -135,6 +152,6 @@ body:
     id: additional
     attributes:
       label: Additional context
-      description: Anything else that helps — a suspected cause, a workaround, related issues.
+      description: Anything else that helps -- a suspected cause, a workaround, related issues.
     validations:
       required: false
